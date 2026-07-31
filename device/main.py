@@ -36,13 +36,14 @@ if part_id != 0xB2:
         "Unexpected LTR390 part ID: {}".format(hex(part_id))
     )
 
-# Highest 20-bit resolution, 500 ms measurement interval, and 18x gain.
-i2c.writeto_mem(address, MEAS_RATE, b"\x04")
+# Fastest LTR390 mode: 13-bit conversion and 25 ms measurement interval.
+# 0x50 = resolution 101 (13 bit) + measurement rate 000 (25 ms).
+i2c.writeto_mem(address, MEAS_RATE, b"\x50")
 i2c.writeto_mem(address, GAIN, b"\x04")
 
 # Enable the sensor in UV mode.
 i2c.writeto_mem(address, MAIN_CTRL, b"\x0A")
-sleep_ms(500)
+sleep_ms(25)
 
 print("LTR390 detected at", hex(address))
 
@@ -54,4 +55,4 @@ while True:
 
         print("UV Raw: {}".format(raw_uv))
 
-    sleep_ms(10)
+    sleep_ms(1)

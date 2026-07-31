@@ -33,7 +33,7 @@ type SerialNavigator = Navigator & {
 const MAX_POINTS = 3600;
 const WINDOW_MS = 20_000;
 const DEFAULT_CHART_MIN_RAW = 0;
-const DEFAULT_CHART_MAX_RAW = 30_000;
+const DEFAULT_CHART_MAX_RAW = 8191;
 const ESPRESSIF_USB_VENDOR_ID = 0x303a;
 const subscribeToSerialSupport = () => () => undefined;
 const getSerialSupportSnapshot = (): boolean | null =>
@@ -74,13 +74,14 @@ if part_id != 0xB2:
         "Unexpected LTR390 part ID: {}".format(hex(part_id))
     )
 
-# Highest 20-bit resolution, 500 ms measurement interval, and 18x gain.
-i2c.writeto_mem(address, MEAS_RATE, b"\\x04")
+# Fastest LTR390 mode: 13-bit conversion and 25 ms measurement interval.
+# 0x50 = resolution 101 (13 bit) + measurement rate 000 (25 ms).
+i2c.writeto_mem(address, MEAS_RATE, b"\\x50")
 i2c.writeto_mem(address, GAIN, b"\\x04")
 
 # Enable the sensor in UV mode.
 i2c.writeto_mem(address, MAIN_CTRL, b"\\x0A")
-sleep_ms(500)
+sleep_ms(25)
 
 print("LTR390 detected at", hex(address))
 
@@ -92,7 +93,7 @@ while True:
 
         print("UV Raw: {}".format(raw_uv))
 
-    sleep_ms(10)
+    sleep_ms(1)
 `;
 
 const sleep = (milliseconds: number) =>
@@ -540,7 +541,8 @@ export default function Home() {
           </div>
           <p>
             Connect your Feather and this page will load the LTR390 MicroPython
-            program, start it, and graph every raw 20-bit UV count in this browser.
+            program, start it, and graph raw 13-bit UV counts at up to 40 samples
+            per second in this browser.
           </p>
           <div className="button-row">
             <button
@@ -678,8 +680,8 @@ export default function Home() {
         </article>
         <article className="sensor-card">
           <p>Sensor mode</p>
-          <strong>20 bit</strong>
-          <span>18× gain · 500 ms interval</span>
+          <strong>40 Hz max</strong>
+          <span>13 bit · 18× gain · 25 ms interval</span>
         </article>
       </section>
 
