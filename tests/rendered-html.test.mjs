@@ -47,7 +47,7 @@ test("validates compatible LTR390 raw output and reports failures", async () => 
 
   assert.match(page, /UV Raw:\\s\*\(\[0-9\]\+/);
   assert.match(page, /const SENSOR_SCRIPT/);
-  assert.match(page, /i2c\.writeto_mem\(address, MEAS_RATE, b"\\\\x50"\)/);
+  assert.match(page, /i2c\.writeto_mem\(address, MEAS_RATE, b"\\\\x04"\)/);
   assert.match(page, /i2c\.writeto_mem\(address, GAIN, b"\\\\x04"\)/);
   assert.match(page, /i2c\.writeto_mem\(address, MAIN_CTRL, b"\\\\x0A"\)/);
   assert.match(page, /raw_uv = data\[0\] \| \(data\[1\] << 8\) \| \(data\[2\] << 16\)/);
@@ -64,9 +64,9 @@ test("validates compatible LTR390 raw output and reports failures", async () => 
   assert.match(page, /The Feather reported a sensor error/);
   assert.match(page, /stopped sending raw UV readings/);
   assert.match(page, /DEFAULT_CHART_MIN_RAW = 0/);
-  assert.match(page, /DEFAULT_CHART_MAX_RAW = 8191/);
-  assert.match(page, /13 bit · 18× gain · 25 ms interval/);
-  assert.match(page, /40 Hz max/);
+  assert.match(page, /DEFAULT_CHART_MAX_RAW = 30_000/);
+  assert.match(page, /18× gain · 500 ms interval/);
+  assert.match(page, /<strong>20 bit<\/strong>/);
   assert.match(page, /Graph lower bound in raw UV counts/);
   assert.match(page, /Graph upper bound in raw UV counts/);
   assert.match(page, /upper bound must be greater than the lower bound/i);

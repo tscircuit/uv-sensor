@@ -2,8 +2,7 @@
 
 A browser-based raw ultraviolet monitor for an Adafruit Feather ESP32-S3 and an
 LTR390 sensor. The dashboard uses Web Serial to load a MicroPython program onto
-the board, then graphs the sensor's unconverted 13-bit UV counts at the LTR390's
-maximum 40 samples per second.
+the board, then graphs the sensor's unconverted 20-bit UV counts in real time.
 
 ## Hardware
 
@@ -35,11 +34,6 @@ starts charting raw UV counts locally. No sensor data leaves the browser.
 
 Select **Export CSV** to download the retained readings with UTC timestamps and
 raw UV counts.
-
-The bundled program uses the datasheet's fastest combination: 13-bit conversion
-(12.5 ms) with a 25 ms measurement period. The measurement period limits the
-output to 40 new readings per second. Gain remains at 18× to maximize the raw
-signal at the lower resolution.
 
 For a standalone board-side program, copy [`device/main.py`](device/main.py) to
 the Feather as `main.py`.
