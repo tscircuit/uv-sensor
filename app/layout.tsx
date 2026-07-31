@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const origin = `${protocol}://${host}`;
   const title = "UV Stream — Live LTR390 Raw Monitor";
   const description =
-    "Graph raw 20-bit ultraviolet counts in real time from an Adafruit Feather ESP32-S3 and LTR390 sensor.";
+    "Graph raw 13-bit ultraviolet counts at up to 40 samples per second from an Adafruit Feather ESP32-S3 and LTR390 sensor.";
 
   return {
     title,
@@ -26,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
       type: "website",
       images: [
         {
-          url: `${origin}/og-uv.png`,
+          url: `${origin}/og-uv-fast.png`,
           width: 1536,
           height: 1024,
           alt: "UV Stream raw ultraviolet dashboard",
@@ -37,7 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title,
       description,
-      images: [`${origin}/og-uv.png`],
+      images: [`${origin}/og-uv-fast.png`],
     },
   };
 }
